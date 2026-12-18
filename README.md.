@@ -1,5 +1,5 @@
 # SensorPulse AI
-### Intelligent Multi-Sensor Data Acquisition, Monitoring & Anomaly Detection Platform
+### Intelligent Multi-Sensor Data Acquisition, Monitoring & Anomaly Detection Platform  
 
 SensorPulse AI is an IoT-based sensor monitoring platform that collects real-time environmental data using an ESP32 microcontroller, stores sensor readings through a FastAPI backend, and visualizes them through a React dashboard. It also uses Machine Learning to identify unusual sensor patterns through Isolation Forest anomaly detection.
 
