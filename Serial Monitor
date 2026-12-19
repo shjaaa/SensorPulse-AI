@@ -1,0 +1,56 @@
+
+--- SensorPulse AI ---
+DHT11 Temperature: 19.8 C
+Humidity: 50.0 %
+DS18B20 Temperature: 19.12 C
+Sending: {"temperature":19.8,"humidity":50.0,"ds18b20_temperature":19.12}
+HTTP Response: 200
+{"success":true,"message":"Sensor data saved successfully","data":{"temperature":19.8,"humidity":50.0,"ds18b20_temperature":19.12,"temperature_difference":0.68,"status":"NORMAL","alerts":[],"timestamp":"2026-12-19T12:54:03.151046"}}
+
+--- SensorPulse AI ---
+DHT11 Temperature: 19.8 C
+Humidity: 50.0 %
+DS18B20 Temperature: 19.12 C
+Sending: {"temperature":19.8,"humidity":50.0,"ds18b20_temperature":19.12}
+HTTP Response: 200
+{"success":true,"message":"Sensor data saved successfully","data":{"temperature":19.8,"humidity":50.0,"ds18b20_temperature":19.12,"temperature_difference":0.68,"status":"NORMAL","alerts":[],"timestamp":"2026-12-19T12:54:08.878915"}}
+
+--- SensorPulse AI ---
+DHT11 Temperature: 19.8 C
+Humidity: 50.0 %
+DS18B20 Temperature: 19.19 C
+Sending: {"temperature":19.8,"humidity":50.0,"ds18b20_temperature":19.19}
+HTTP Response: 200
+{"success":true,"message":"Sensor data saved successfully","data":{"temperature":19.8,"humidity":50.0,"ds18b20_temperature":19.19,"temperature_difference":0.61,"status":"NORMAL","alerts":[],"timestamp":"2026-12-19T12:54:15.024506"}}
+
+--- SensorPulse AI ---
+DHT11 Temperature: 19.8 C
+Humidity: 50.0 %
+DS18B20 Temperature: 19.12 C
+Sending: {"temperature":19.8,"humidity":50.0,"ds18b20_temperature":19.12}
+HTTP Response: 200
+{"success":true,"message":"Sensor data saved successfully","data":{"temperature":19.8,"humidity":50.0,"ds18b20_temperature":19.12,"temperature_difference":0.68,"status":"NORMAL","alerts":[],"timestamp":"2026-12-19T12:54:20.643889"}}
+
+--- SensorPulse AI ---
+DHT11 Temperature: 19.8 C
+Humidity: 50.0 %
+DS18B20 Temperature: 19.06 C
+Sending: {"temperature":19.8,"humidity":50.0,"ds18b20_temperature":19.06}
+HTTP Response: 200
+{"success":true,"message":"Sensor data saved successfully","data":{"temperature":19.8,"humidity":50.0,"ds18b20_temperature":19.06,"temperature_difference":0.74,"status":"NORMAL","alerts":[],"timestamp":"2026-12-19T12:54:26.774803"}}
+
+--- SensorPulse AI ---
+DHT11 Temperature: 19.8 C
+Humidity: 50.0 %
+DS18B20 Temperature: 19.12 C
+Sending: {"temperature":19.8,"humidity":50.0,"ds18b20_temperature":19.12}
+HTTP Response: 200
+{"success":true,"message":"Sensor data saved successfully","data":{"temperature":19.8,"humidity":50.0,"ds18b20_temperature":19.12,"temperature_difference":0.68,"status":"NORMAL","alerts":[],"timestamp":"2026-12-19T12:54:32.514265"}}
+
+--- SensorPulse AI ---
+DHT11 Temperature: 19.8 C
+Humidity: 50.0 %
+DS18B20 Temperature: 19.00 C
+Sending: {"temperature":19.8,"humidity":50.0,"ds18b20_temperature":19.00}
+HTTP Response: 200
+{"success":true,"message":"Sensor data saved successfully","data":{"temperature":19.8,"humidity":50.0,"ds18b20_temperature":19.0,"temperature_difference":0.8,"status":"NORMAL","alerts":[],"timestamp":"2026-12-19T12:54:38.095869"}}
