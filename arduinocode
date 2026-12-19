@@ -1,0 +1,188 @@
+#include <WiFi.h>
+#include <HTTPClient.h>
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+#include <DHT.h>
+#include <OneWire.h>
+#include <DallasTemperature.h>
+
+// Wi-Fi credentials
+const char* ssid = "";
+const char* password = "";
+
+// FastAPI server
+const char* serverURL =
+  ":8000/sensor-data";
+
+// DHT11
+#define DHT_PIN 4
+#define DHT_TYPE DHT11
+DHT dht(DHT_PIN, DHT_TYPE);
+
+// DS18B20
+#define ONE_WIRE_BUS 16
+OneWire oneWire(ONE_WIRE_BUS);
+DallasTemperature ds18b20(&oneWire);
+
+// OLED
+#define SCREEN_WIDTH 128
+#define SCREEN_HEIGHT 64
+#define OLED_RESET -1
+
+Adafruit_SSD1306 display(
+  SCREEN_WIDTH,
+  SCREEN_HEIGHT,
+  &Wire,
+  OLED_RESET
+);
+
+void setup() {
+  Serial.begin(115200);
+
+  dht.begin();
+  ds18b20.begin();
+
+  Wire.begin(21, 22);
+
+  if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
+    Serial.println("OLED failed!");
+    while (true);
+  }
+
+  display.clearDisplay();
+  display.setTextColor(SSD1306_WHITE);
+  display.setCursor(0, 10);
+  display.println("SensorPulse AI");
+  display.println("Connecting WiFi...");
+  display.display();
+
+  WiFi.begin(ssid, password);
+
+  Serial.print("Connecting to WiFi");
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  Serial.println("\nWiFi Connected!");
+  Serial.print("ESP32 IP: ");
+  Serial.println(WiFi.localIP());
+
+  Serial.println("DS18B20 devices found: ");
+  Serial.println(ds18b20.getDeviceCount());
+}
+
+void loop() {
+
+  // Read DHT11
+  float temperature = dht.readTemperature();
+  float humidity = dht.readHumidity();
+
+  // Read DS18B20
+  ds18b20.requestTemperatures();
+  float dsTemperature = ds18b20.getTempCByIndex(0);
+
+  bool dhtValid = !isnan(temperature) && !isnan(humidity);
+  bool dsValid = dsTemperature != DEVICE_DISCONNECTED_C;
+
+  if (!dhtValid) {
+    Serial.println("DHT11 read failed!");
+  }
+
+  if (!dsValid) {
+    Serial.println("DS18B20 read failed!");
+  }
+
+  if (!dhtValid) {
+    delay(5000);
+    return;
+  }
+
+  // Serial Monitor
+  Serial.println("\n--- SensorPulse AI ---");
+
+  Serial.printf(
+    "DHT11 Temperature: %.1f C\n",
+    temperature
+  );
+
+  Serial.printf(
+    "Humidity: %.1f %%\n",
+    humidity
+  );
+
+  if (dsValid) {
+    Serial.printf(
+      "DS18B20 Temperature: %.2f C\n",
+      dsTemperature
+    );
+  }
+
+  // Send data to FastAPI
+  if (WiFi.status() == WL_CONNECTED) {
+
+    HTTPClient http;
+
+    http.begin(serverURL);
+    http.addHeader("Content-Type", "application/json");
+
+    String json = "{";
+    json += "\"temperature\":" + String(temperature, 1) + ",";
+    json += "\"humidity\":" + String(humidity, 1);
+
+    if (dsValid) {
+      json += ",\"ds18b20_temperature\":";
+      json += String(dsTemperature, 2);
+    }
+
+    json += "}";
+
+    Serial.println("Sending: " + json);
+
+    int responseCode = http.POST(json);
+
+    Serial.print("HTTP Response: ");
+    Serial.println(responseCode);
+
+    if (responseCode > 0) {
+      Serial.println(http.getString());
+    }
+
+    http.end();
+
+  } else {
+    Serial.println("WiFi disconnected!");
+  }
+
+  // OLED display
+  display.clearDisplay();
+  display.setTextSize(1);
+
+  display.setCursor(15, 0);
+  display.println("SensorPulse AI");
+
+  display.drawLine(0, 12, 128, 12, SSD1306_WHITE);
+
+  display.setCursor(0, 17);
+  display.printf("DHT Temp: %.1f C", temperature);
+
+  display.setCursor(0, 29);
+  display.printf("Humidity: %.1f %%", humidity);
+
+  display.setCursor(0, 41);
+
+  if (dsValid) {
+    display.printf("DS18B20: %.2f C", dsTemperature);
+  } else {
+    display.println("DS18B20: Error");
+  }
+
+  display.setCursor(0, 54);
+  display.print("WiFi: Connected");
+
+  display.display();
+
+  delay(5000);
+}
